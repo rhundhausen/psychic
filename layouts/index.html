@@ -16,7 +16,8 @@
           <option value="Days">Days</option>
           <option value="Hours" selected>Hours</option>
           <option value="Points">Points</option>
-          <option value="Goal">Goal</option>
+          <option value="Sprint Goal">Sprint Goal</option>
+          <option value="Product Goal">Product Goal</option>
         </select>
         <select class="accuracy-dropdown">
           <option>Accuracy: Not very</option>
@@ -51,17 +52,56 @@
       // Verbs are paired only with objects they suit, so a goal can be silly
       // but never something like "decrease employee income".
       const peopleGoals = [
-        ["improve,increase,demonstrate,amplify,measure,strengthen", "opportunities,capabilities,options,security,performance,usability,awareness"],
-        ["reconcile,normalize,streamline,enforce", "decisions"]
+        ["improve,increase,demonstrate,amplify,measure,strengthen,enhance,expand", "opportunities,capabilities,options,security,performance,usability,awareness,satisfaction,engagement,confidence,collaboration,trust"],
+        ["validate,clarify,prioritize,review", "needs,expectations,feedback,requests,priorities"],
+        ["reconcile,normalize,streamline,enforce,simplify", "decisions,workflows,approvals"]
       ];
       const businessGoals = [
-        ["improve,increase,demonstrate,amplify,measure,strengthen", "opportunities,capabilities,security,performance,usability,awareness,features"],
+        ["improve,increase,demonstrate,amplify,measure,strengthen,enhance,expand", "opportunities,capabilities,security,performance,usability,awareness,features,reliability,scalability,accessibility,adoption,quality"],
         ["improve,increase,measure,strengthen", "market share,income,profit,sales,leads"],
-        ["reconcile,normalize,streamline,enforce", "decisions"],
-        ["monetize,commoditize", "opportunities,capabilities,features"],
-        ["reduce,decrease", "expense,bugs"],
-        ["fix", "bugs"]
+        ["reconcile,normalize,streamline,enforce,simplify", "decisions,standards,workflows,integrations"],
+        ["monetize,commoditize,productize", "opportunities,capabilities,features"],
+        ["reduce,decrease,minimize", "expense,bugs,downtime,complexity,technical debt"],
+        ["fix", "bugs,defects,glitches"]
       ];
+
+      const productGoals = [
+        "Become the tool our customers open first every morning.",
+        "Be the easiest product in our market to get started with.",
+        "Let new users get real value in their first five minutes.",
+        "Replace three aging systems with one that people actually like.",
+        "Give every customer a self-service way to solve common problems.",
+        "Make our mobile experience as good as our desktop experience.",
+        "Turn first-time buyers into loyal, repeat customers.",
+        "Cut the time from order to delivery in half.",
+        "Expand into two new markets without adding complexity.",
+        "Earn the trust of customers in regulated industries.",
+        "Give leaders the answers they need without asking for a report.",
+        "Make the product accessible to everyone, everywhere.",
+        "Become the platform our partners want to build on.",
+        "Double our active users while keeping them happy.",
+        "Help small teams achieve big results.",
+        "Make onboarding so simple that nobody needs the manual.",
+        "Become the trusted source of truth for customer data.",
+        "Support ten times the customers with the same reliability.",
+        "Make every release so smooth that nobody notices.",
+        "Turn customer feedback into improvements within days.",
+        "Give customers one place to manage everything.",
+        "Save every user an hour a week.",
+        "Make switching to us easy and staying with us even easier.",
+        "Predict what customers need before they ask."
+      ];
+      let lastProductGoal = -1;
+
+      // Never shows the same goal twice in a row, so PREDICT always changes it.
+      function randomProductGoal() {
+        let next;
+        do {
+          next = getRandomNumber(productGoals.length);
+        } while (next === lastProductGoal);
+        lastProductGoal = next;
+        return productGoals[next];
+      }
 
       function phrase(groups, subjects) {
         const [verbs, objects] = groups[getRandomNumber(groups.length)];
@@ -69,8 +109,8 @@
       }
 
       function randomSprintGoal() {
-        const people = "customer,client,employee,stakeholder,decision maker,investor";
-        const business = "product,company,software,community,social media";
+        const people = "customer,client,employee,stakeholder,decision maker,investor,user,partner";
+        const business = "product,company,software,community,social media,platform,website,mobile app";
         return `To ${phrase(peopleGoals, people)} and ${phrase(businessGoals, business)}.`;
       }
 
@@ -87,11 +127,15 @@
         let random;
         let text;
 
-        output.classList.toggle("goal", value === "goal"); // smaller text for goals
+        output.classList.toggle("goal", value.endsWith("goal")); // smaller text for goals
 
         switch (value) {
-          case "goal":
-            text = "Goal: " + randomSprintGoal();
+          case "sprint goal":
+            text = "Sprint Goal: " + randomSprintGoal();
+            break;
+
+          case "product goal":
+            text = "Product Goal: " + randomProductGoal();
             break;
 
           case "days":

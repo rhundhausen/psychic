@@ -74,9 +74,11 @@ input[type="button"] {
   color: blue;
   font-size: clamp(18px, 24 * var(--u), 48px);
   line-height: 1.25;
+  margin-top: 1.5em; /* drop short answers into the middle of the ball */
 }
 
 #resultLabel.goal {
+  margin-top: 0; /* long answers need the room */
   font-size: clamp(12px, 13 * var(--u), 28px);
 }
 
