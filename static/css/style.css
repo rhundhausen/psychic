@@ -78,7 +78,7 @@ input[type="button"] {
 }
 
 #resultLabel.goal {
-  margin-top: 0; /* long answers need the room */
+  margin-top: 2.5em; /* two lines */
   font-size: clamp(14px, 13 * var(--u), 28px);
 }
 
@@ -129,12 +129,17 @@ input[type="button"] {
     flex-direction: row;
   }
 
-  #resultLabel {
-    position: relative;
-    left: calc(16 * var(--u)); /* clear of the fingertip */
-  }
-
   #resultLabel.goal {
+    position: relative;
+    left: calc(28 * var(--u)); /* clear of the fingertips */
+    width: calc(250 * var(--u));
     font-size: clamp(12px, 17 * var(--u), 16px); /* as large as the ball allows */
+  }
+}
+
+/* The smallest landscape phones only have room to drop goals one line */
+@media only screen and (orientation: landscape) and (max-height: 500px) and (max-width: 700px) {
+  #resultLabel.goal {
+    margin-top: 1.25em;
   }
 }
