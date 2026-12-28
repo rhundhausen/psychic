@@ -9,24 +9,24 @@
 </head>
 
 <body>
-  <div class="controls-container">
-    <div>
-      <select id="drpValue">
-        <option value="Days">Days</option>
-        <option value="Hours" selected>Hours</option>
-        <option value="Points">Points</option>
-        <option value="Goal">Goal</option>
-      </select>
-      <br/>
-      <select class="accuracy-dropdown">
-        <option>Accuracy: Not very</option>
-        <option selected>Accuracy: Somewhat</option>
-        <option>Accuracy: Good</option>
-        <option disabled>Accuracy: Very (Silver members only)</option>        
-        <option disabled>Accuracy: Extremely (Gold members only)</option>        
-        <option disabled>Accuracy: 100% Accurate (Platinum members only)</option>        
-      </select>
-      <br/>
+  <div class="stage">
+    <div class="controls-container">
+      <div class="options">
+        <select id="drpValue">
+          <option value="Days">Days</option>
+          <option value="Hours" selected>Hours</option>
+          <option value="Points">Points</option>
+          <option value="Goal">Goal</option>
+        </select>
+        <select class="accuracy-dropdown">
+          <option>Accuracy: Not very</option>
+          <option selected>Accuracy: Somewhat</option>
+          <option>Accuracy: Good</option>
+          <option disabled>Accuracy: Very (Silver members only)</option>
+          <option disabled>Accuracy: Extremely (Gold members only)</option>
+          <option disabled>Accuracy: 100% Accurate (Platinum members only)</option>
+        </select>
+      </div>
       <input type="button" value="PREDICT" />
       <span id="resultLabel"></span>
     </div>
@@ -45,25 +45,33 @@
 
       function pick(wordSet) {
         const words = wordSet.split(',');
-        return ' ' + words[getRandomNumber(words.length)];
+        return words[getRandomNumber(words.length)];
+      }
+
+      // Verbs are paired only with objects they suit, so a goal can be silly
+      // but never something like "decrease employee income".
+      const peopleGoals = [
+        ["improve,increase,demonstrate,amplify,measure,strengthen", "opportunities,capabilities,options,security,performance,usability,awareness"],
+        ["reconcile,normalize,streamline,enforce", "decisions"]
+      ];
+      const businessGoals = [
+        ["improve,increase,demonstrate,amplify,measure,strengthen", "opportunities,capabilities,security,performance,usability,awareness,features"],
+        ["improve,increase,measure,strengthen", "market share,income,profit,sales,leads"],
+        ["reconcile,normalize,streamline,enforce", "decisions"],
+        ["monetize,commoditize", "opportunities,capabilities,features"],
+        ["reduce,decrease", "expense,bugs"],
+        ["fix", "bugs"]
+      ];
+
+      function phrase(groups, subjects) {
+        const [verbs, objects] = groups[getRandomNumber(groups.length)];
+        return `${pick(verbs)} ${pick(subjects)} ${pick(objects)}`;
       }
 
       function randomSprintGoal() {
-        const verbs = "improve,increase,decrease,demonstrate,amplify,measure,reconcile,normalize,streamline,enforce,monetize,commoditize,strengthen,fix,reduce";
-        const subjects1 = "customer,client,employee,stakeholder,decision maker,investor";
-        const objects = "opportunities,capabilities,options,decisions,security,performance,usability,market share,income,expense,profit,awareness,sales,leads,bugs,features";
-        const subjects2 = "product,company,software,market,community,social media";
-
-        let goal = "To";
-        goal += pick(verbs);
-        goal += pick(subjects1);
-        goal += pick(objects);
-        goal += " and";
-        goal += pick(verbs);
-        goal += pick(subjects2);
-        goal += pick(objects);
-        goal += ".";
-        return goal;
+        const people = "customer,client,employee,stakeholder,decision maker,investor";
+        const business = "product,company,software,community,social media";
+        return `To ${phrase(peopleGoals, people)} and ${phrase(businessGoals, business)}.`;
       }
 
       function gaze() {
@@ -79,12 +87,11 @@
         let random;
         let text;
 
-        output.style.transform = "scale(1)"; // default size
+        output.classList.toggle("goal", value === "goal"); // smaller text for goals
 
         switch (value) {
           case "goal":
             text = "Goal: " + randomSprintGoal();
-            output.style.transform = "scale(0.7)"; // smaller visual size
             break;
 
           case "days":

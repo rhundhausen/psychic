@@ -5,81 +5,79 @@ html, body {
 }
 
 body {
-  background: url('/images/background.jpg') no-repeat center center fixed;
-  background-size: cover;
+  background: #000;
   font-family: Arial, sans-serif;
   color: #fff;
+}
+
+/* Full-viewport photo. The controls are positioned from it, using its size. */
+.stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+  background: url('/images/background.jpg') no-repeat center center;
+  background-size: cover;
+}
+
+/* The photo is 1024x680 and scaled to cover the stage, so --u is the on-screen
+   size of one photo pixel. The crystal ball spans about y=356 to y=604 in the
+   photo, centered near x=550. Placing the controls in those coordinates keeps
+   them inside the ball at every screen size. */
+.controls-container {
+  --u: max(100cqw / 1024, 100cqh / 680);
+  position: absolute;
+  left: calc(50cqw + (550 - 512) * var(--u));
+  top: calc(50cqh + (370 - 340) * var(--u));
+  width: calc(220 * var(--u));
+  transform: translateX(-50%);
   display: flex;
   flex-direction: column;
-  font-size: 24px;
+  align-items: center;
+  gap: clamp(5px, 6 * var(--u), 12px);
+  font-size: clamp(13px, 12 * var(--u), 22px);
 }
 
-.spacer {
-  flex: 1;
-}
-
-.controls-container {
-  position: fixed;              /* 👈 Fix to viewport instead of page */
-  bottom: 100px;                /* 👈 ~1.4in for visual spacing */
-  left: 53%;
-  transform: translateX(-50%);
-  text-align: center;
-  padding: 30px 20px;
-  background: transparent;
-  z-index: 10;                  /* 👈 stay on top just in case */
-}
-
-.message {
-  display: block;
-  height: 30px;
-  font-size: 28px;
-  margin-bottom: 20px;
+.options {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: inherit;
 }
 
 select {
-  font-size: 22px;
-  padding: 10px;
-  margin: 10px;
-  width: auto;
-  border: 2px solid #ccc; /* make borders visible */
-  box-sizing: border-box; /* include padding in width */
+  font: inherit;
+  padding: 0.35em;
+  border: 2px solid #ccc;
+  box-sizing: border-box;
   background-color: #fff;
   color: #000;
   border-radius: 4px;
 }
 
+.accuracy-dropdown {
+  width: 12.5em; /* fits "Accuracy: Somewhat"; the longer options show when open */
+}
+
 input[type="button"] {
-  font-size: 22px;
-  padding: 10px 25px;
-  margin: 10px;
+  font: inherit;
+  padding: 0.35em 1.1em;
   background-color: black;
   color: white;
   border: 2px solid white;
   cursor: pointer;
 }
 
-.accuracy-dropdown {
-  font-size: 20px;
-  max-width: 100%;
-  width: 250px;
-}
-
-optgroup {
-  font-size: 18px;
-}
-
 #resultLabel {
-  display: block;
-  margin: 20px auto 0 auto;
+  width: 100%;
   text-align: center;
-  max-width: 90%;
   color: blue;
-  font-size: 2em;         /* consistent */
-  line-height: 1.4;
-  word-wrap: break-word;
-  height: 3.5em;
-  overflow: hidden;
-  transition: transform 0.2s ease-in-out;
+  font-size: clamp(18px, 24 * var(--u), 48px);
+  line-height: 1.25;
+}
+
+#resultLabel.goal {
+  font-size: clamp(12px, 13 * var(--u), 28px);
 }
 
 .version-label {
@@ -94,69 +92,22 @@ optgroup {
   pointer-events: none; /* so it doesn't block clicks underneath */
 }
 
-@media (max-width: 600px) {
-  body {
-    font-size: 18px;
-  }
-
-  .controls-container {
-    bottom: 50px;
-    width: 100%;
-    padding: 20px 10px;
-    left: 57%;
-    transform: translateX(-50%);
-    z-index: 10;
-  }
-
-  select,
-  .accuracy-dropdown {
-    font-size: 12px;
-    padding: 6px;
-    margin: 6px;
-    width: 125px;
-  }
-
-  input[type="button"] {
-    font-size: 12px;
-    padding: 8px 16px;
-    margin: 6px;
-  }
-
-  #resultLabel {
-    display: block;
-    margin-top: 0;
-    margin-bottom: 30px; /* 👈 move it up by pushing following elements down */
-    text-align: center;
-    width: 100%;
-    color: blue;
-    font-size: 1em;         /* consistent */
-    line-height: 1.4;
-    height: 3.5em;
-    overflow: hidden;
-    transition: transform 0.2s ease-in-out;
-  }
-}
-
+/* Phones in landscape: show the whole ball and put the dropdowns side by side */
 @media only screen and (orientation: landscape) and (max-height: 500px) {
-  .controls-container {
-    bottom: 20px;
-    padding: 10px 5px;
-    transform: translateX(-50%);
+  .stage {
+    background-position: center bottom;
   }
 
-  select,
-  .accuracy-dropdown,
-  input[type="button"] {
-    font-size: 14px;
-    padding: 6px 10px;
-    margin: 6px;
-    width: 150px;
+  .controls-container {
+    top: calc(100cqh - (680 - 370) * var(--u));
+  }
+
+  .options {
+    flex-direction: row;
   }
 
   #resultLabel {
-    font-size: 1em;
-    height: auto;
-    line-height: 1.2;
-    max-height: 4em;
+    position: relative;
+    left: calc(16 * var(--u)); /* clear of the fingertip */
   }
 }
