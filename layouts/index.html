@@ -3,7 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  {{- $description := "Gaze into the crystal ball for your next estimate, Sprint Goal, or Product Goal. Just for fun, from Accentient." }}
   <title>{{ .Site.Title }}</title>
+  <meta name="description" content="{{ $description }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Accentient">
+  <meta property="og:title" content="The Scrum Psychic">
+  <meta property="og:description" content="{{ $description }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:image" content="{{ "images/background.jpg" | absURL }}">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="680">
+  <meta property="og:image:alt" content="A fortune teller gazing over a glowing crystal ball">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon.png">
   <link rel="stylesheet" href="/css/style.css">
 </head>
@@ -12,14 +25,14 @@
   <div class="stage">
     <div class="controls-container">
       <div class="options">
-        <select id="drpValue">
+        <select id="drpValue" aria-label="What to predict">
           <option value="Days">Days</option>
           <option value="Hours" selected>Hours</option>
           <option value="Points">Points</option>
           <option value="Sprint Goal">Sprint Goal</option>
           <option value="Product Goal">Product Goal</option>
         </select>
-        <select class="accuracy-dropdown">
+        <select class="accuracy-dropdown" aria-label="Accuracy">
           <option>Accuracy: Not very</option>
           <option selected>Accuracy: Somewhat</option>
           <option>Accuracy: Good</option>
@@ -29,7 +42,7 @@
         </select>
       </div>
       <input type="button" value="PREDICT" />
-      <span id="resultLabel"></span>
+      <span id="resultLabel" role="status"></span>
     </div>
   </div>
 
@@ -166,6 +179,7 @@
       document.querySelector("input[type='button']").addEventListener("click", gaze);
     });
   </script>
+  <footer class="site-note">Just for fun. Predictions are random. By <a href="https://accentient.com/">Accentient</a>.</footer>
   <div class="version-label">v1.0.0</div>
 </body>
 </html>

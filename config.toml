@@ -1,4 +1,4 @@
 baseURL = "https://psychic.accentient.com/"
 languageCode = "en-us"
-title = "The Psychic"
+title = "The Scrum Psychic | Accentient"
 disableKinds = ["taxonomy", "term", "RSS", "sitemap", "robotsTXT", "404"]
